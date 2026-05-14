@@ -1,128 +1,193 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IT Forum 2026</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Таймер и регистрация</title>
 
-    <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      width: 100%;
+      max-width: 420px;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .timer {
+      text-align: center;
+      font-size: 48px;
+      font-weight: bold;
+      margin-bottom: 20px;
+      color: #0077ff;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    button {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    .start {
+      background: #28a745;
+      color: white;
+    }
+
+    .pause {
+      background: #ffc107;
+      color: black;
+    }
+
+    .reset {
+      background: #dc3545;
+      color: white;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input {
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+
+    .register-btn {
+      background: #0077ff;
+      color: white;
+      font-weight: bold;
+    }
+
+    .message {
+      text-align: center;
+      margin-top: 15px;
+      color: green;
+      font-weight: bold;
+    }
+  </style>
 </head>
 <body>
 
-    <!-- HEADER -->
-    <header class="header">
-        <div class="container">
-            <h1 class="header__logo">IT Forum 2026</h1>
+  <div class="container">
+    <h1>Таймер</h1>
 
-            <nav class="header__nav">
-                <a href="#about" class="header__link">О форуме</a>
-                <a href="#register" class="header__link">Регистрация</a>
-            </nav>
-        </div>
-    </header>
+    <div class="timer" id="timer">00:00</div>
 
-    <!-- HERO -->
-    <section class="hero">
-        <div class="container">
+    <div class="buttons">
+      <button class="start" onclick="startTimer()">Старт</button>
+      <button class="pause" onclick="pauseTimer()">Пауза</button>
+      <button class="reset" onclick="resetTimer()">Сброс</button>
+    </div>
 
-            <h2 class="hero__title">
-                Международный IT Форум
-            </h2>
+    <h1>Регистрация</h1>
 
-            <p class="hero__text">
-                Современные технологии, программирование и будущее IT
-            </p>
+    <form id="registerForm">
+      <input type="text" id="name" placeholder="Имя" required>
+      <input type="email" id="email" placeholder="Email" required>
+      <input type="password" id="password" placeholder="Пароль" required>
 
-            <!-- TIMER -->
-            <div class="timer">
-                <div class="timer__item">
-                    <span id="days">00</span>
-                    <p>Дней</p>
-                </div>
+      <button type="submit" class="register-btn">Зарегистрироваться</button>
+    </form>
 
-                <div class="timer__item">
-                    <span id="hours">00</span>
-                    <p>Часов</p>
-                </div>
+    <div class="message" id="message"></div>
+  </div>
 
-                <div class="timer__item">
-                    <span id="minutes">00</span>
-                    <p>Минут</p>
-                </div>
+  <script>
+    // Таймер
+    let seconds = 0;
+    let interval = null;
 
-                <div class="timer__item">
-                    <span id="seconds">00</span>
-                    <p>Секунд</p>
-                </div>
-            </div>
+    function updateTimer() {
+      let mins = Math.floor(seconds / 60);
+      let secs = seconds % 60;
 
-            <a href="#register" class="hero__button">
-                Зарегистрироваться
-            </a>
+      mins = mins < 10 ? "0" + mins : mins;
+      secs = secs < 10 ? "0" + secs : secs;
 
-        </div>
-    </section>
+      document.getElementById("timer").innerText = `${mins}:${secs}`;
+    }
 
-    <!-- ABOUT -->
-    <section class="about" id="about">
-        <div class="container">
+    function startTimer() {
+      if (interval) return;
 
-            <h2 class="about__title">
-                О мероприятии
-            </h2>
+      interval = setInterval(() => {
+        seconds++;
+        updateTimer();
+      }, 1000);
+    }
 
-            <p class="about__text">
-                IT Forum 2026 — это крупнейшее мероприятие для разработчиков,
-                дизайнеров и IT-специалистов. Участников ждут лекции,
-                мастер-классы и знакомство с современными технологиями.
-            </p>
+    function pauseTimer() {
+      clearInterval(interval);
+      interval = null;
+    }
 
-        </div>
-    </section>
+    function resetTimer() {
+      pauseTimer();
+      seconds = 0;
+      updateTimer();
+    }
 
-    <!-- FORM -->
-    <section class="register" id="register">
-        <div class="container">
+    // Регистрация
+    const form = document.getElementById("registerForm");
+    const message = document.getElementById("message");
 
-            <h2 class="register__title">
-                Регистрация
-            </h2>
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
 
-            <form class="form" id="registerForm">
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
 
-                <input
-                    type="text"
-                    id="name"
-                    class="form__input"
-                    placeholder="Введите имя"
-                >
+      message.innerText = `Пользователь ${name} зарегистрирован!`;
 
-                <input
-                    type="email"
-                    id="email"
-                    class="form__input"
-                    placeholder="Введите email"
-                >
+      form.reset();
 
-                <button class="form__button" type="submit">
-                    Отправить
-                </button>
-
-            </form>
-
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer class="footer">
-        <div class="container">
-            <p class="footer__text">
-                © 2026 IT Forum. Все права защищены.
-            </p>
-        </div>
-    </footer>
-
-    <script src="assets/js/script.js"></script>
+      console.log({
+        name,
+        email
+      });
+    });
+  </script>
 
 </body>
 </html>
