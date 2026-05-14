@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Forum 2026</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container">
+            <h1 class="header__logo">IT Forum 2026</h1>
+
+            <nav class="header__nav">
+                <a href="#about" class="header__link">О форуме</a>
+                <a href="#register" class="header__link">Регистрация</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+
+            <h2 class="hero__title">
+                Международный IT Форум
+            </h2>
+
+            <p class="hero__text">
+                Современные технологии, программирование и будущее IT
+            </p>
+
+            <!-- TIMER -->
+            <div class="timer">
+                <div class="timer__item">
+                    <span id="days">00</span>
+                    <p>Дней</p>
+                </div>
+
+                <div class="timer__item">
+                    <span id="hours">00</span>
+                    <p>Часов</p>
+                </div>
+
+                <div class="timer__item">
+                    <span id="minutes">00</span>
+                    <p>Минут</p>
+                </div>
+
+                <div class="timer__item">
+                    <span id="seconds">00</span>
+                    <p>Секунд</p>
+                </div>
+            </div>
+
+            <a href="#register" class="hero__button">
+                Зарегистрироваться
+            </a>
+
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+        <div class="container">
+
+            <h2 class="about__title">
+                О мероприятии
+            </h2>
+
+            <p class="about__text">
+                IT Forum 2026 — это крупнейшее мероприятие для разработчиков,
+                дизайнеров и IT-специалистов. Участников ждут лекции,
+                мастер-классы и знакомство с современными технологиями.
+            </p>
+
+        </div>
+    </section>
+
+    <!-- FORM -->
+    <section class="register" id="register">
+        <div class="container">
+
+            <h2 class="register__title">
+                Регистрация
+            </h2>
+
+            <form class="form" id="registerForm">
+
+                <input
+                    type="text"
+                    id="name"
+                    class="form__input"
+                    placeholder="Введите имя"
+                >
+
+                <input
+                    type="email"
+                    id="email"
+                    class="form__input"
+                    placeholder="Введите email"
+                >
+
+                <button class="form__button" type="submit">
+                    Отправить
+                </button>
+
+            </form>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer__text">
+                © 2026 IT Forum. Все права защищены.
+            </p>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+
+</body>
+</html>
